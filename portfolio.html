@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zohaib Sharif | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Modern CSS Reset & Variables */
+        :root {
+            --primary-color: #1e293b;
+            --secondary-color: #3b82f6;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        /* Container to center and limit width */
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Header Section using Flexbox */
+        header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary-color);
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.15);
+        }
+
+        .header-text h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .header-text .title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .header-text .location {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* Section Layouts */
+        section {
+            margin-bottom: 2.5rem;
+        }
+
+        section:last-of-type {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1.25rem;
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        /* Grid / Card Layout for items */
+        .grid-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Layout for Experience Boxes (Flex Row) */
+        .experience-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Small Rectangular Job Boxes */
+        .job-box {
+            background: #f0f7ff; /* Soft blue shade background */
+            border: 1px solid #bae6fd; /* Light blue border */
+            padding: 1rem 1.5rem;
+            border-radius: 8px; /* Smooth rounded corners */
+            flex: 1 1 calc(50% - 0.5rem); /* Displays two side-by-side on wide screens */
+            min-width: 250px;
+            transition: all 0.2s ease;
+        }
+
+        .job-box:hover {
+            transform: translateY(-2px);
+            background: #e0f2fe; /* Slightly deeper shade on hover */
+            border-color: #7dd3fc;
+            box-shadow: 0 4px 10px rgba(56, 189, 248, 0.1);
+        }
+
+        .job-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #0369a1; /* Strong shaded blue text */
+            margin-bottom: 0.25rem;
+        }
+
+        .job-company {
+            font-size: 0.9rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* Ensures linked cards do not get default blue text underlines */
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            border-radius: 8px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border-color: #cbd5e1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--primary-color);
+        }
+
+        .institution {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .badge {
+            background-color: #dbeafe;
+            color: #1e40af;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .action-link {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: var(--secondary-color);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .job-box {
+                flex: 1 1 100%; /* Stacks box full width on mobile devices */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <img src="https://media.licdn.com/dms/image/v2/D4D03AQHDe1D2V6ErQg/profile-displayphoto-scale_400_400/B4DZyonOPgJYAo-/0/1772355385233?e=1784160000&v=beta&t=Ws2dh0Qu6J9CFRTd7ql92PV7Ya5AYlUfir13aYm8_fA" alt="Zohaib Sharif" class="profile-img">
+            <div class="header-text">
+                <h1>Zohaib Sharif</h1>
+                <p class="title">Generative AI Application Developer | Python Developer</p>
+                <p class="location">📍 Sargodha, Pakistan</p>
+            </div>
+        </header>
+
+        <section>
+            <h2>Education</h2>
+            <div class="grid-layout">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Intermediate in Computer Sciences</span>
+                        <span class="badge">A+ with 80.71%</span>
+                    </div>
+                    <p class="institution">Superior Group of Colleges, Sargodha</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Matriculation (Private Student)</span>
+                        <span class="badge">A+ with 86.25%</span>
+                    </div>
+                    <p class="institution">Board of Intermediate and Secondary Education</p>
+                </div>
+
+                
+        </section>
+
+        <section>
+            <h2>Experience</h2>
+            <div class="experience-flex">
+                
+                <div class="job-box">
+                    <div class="job-title">Generative AI Developer Intern</div>
+                    <div class="job-company">Arch Technologies</div>
+                </div>
+                
+                <div class="job-box">
+                    <div class="job-title">Python Developer Intern</div>
+                    <div class="job-company">CodeAlpha</div>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>Certifications</h2>
+            <div class="grid-layout">
+                
+                <a href="https://media.licdn.com/dms/image/v2/D4D2DAQH7oj_lRUyscA/profile-treasury-image-shrink_800_800/B4DZ3o923IJIAY-/0/1777730049724?e=1783753200&v=beta&t=zVswT6qceMl4E6rSLnmCcPqLc2bIYXiZEDNyAJX6U5w" class="card-link">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">"Generative AI Application Developer"</span>
+                        </div>
+                        <p class="institution">UETians Lahore Endowment Foundation, USA</p>
+                        <span class="action-link">Click to view certificate →</span>
+                    </div>
+                </a>
+
+                <a href="https://media.licdn.com/dms/image/v2/D4E2DAQGcTuIAH_NrgQ/profile-treasury-image-shrink_800_800/B4EZtOW2RYJ0AY-/0/1766546174338?e=1783753200&v=beta&t=gTwR-pEp0X2CteViEzizukZ8jANS41VdypmGB0Bc2kc" class="card-link">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">"New Trends and Technologies of 2025"</span>
+                        </div>
+                        <p class="institution">iCodeGuru</p>
+                        <span class="action-link">Click to view certificate →</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
